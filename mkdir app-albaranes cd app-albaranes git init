@@ -1,0 +1,41 @@
+document.getElementById("formulario")
+.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const albaran = {
+
+        numero: document.getElementById("numero").value,
+        fecha: document.getElementById("fecha").value,
+        trabajador: document.getElementById("trabajador").value,
+        partida: document.getElementById("partida").value,
+        gastos: document.getElementById("gastos").value,
+        comentarios: document.getElementById("comentarios").value
+    };
+
+    await fetch("/guardar-albaran", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(albaran)
+    });
+
+    const email = document.getElementById("email").value;
+
+    if(email){
+
+        await fetch("/enviar-email", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                emailDestino: email,
+                albaran
+            })
+        });
+    }
+
+    alert("Albarán guardado");
+});
